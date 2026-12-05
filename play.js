@@ -183,37 +183,60 @@ onOff.addEventListener("click", () => {
     // }
 })
 
-
-const imgSrc = document.querySelector(".src")
+let temperatures = [-100, 0, 100, 200];
+const imgSrc = document.querySelectorAll(".dv")
 const temp = document.querySelector(".temp")
 const tempPlus = document.querySelector(".temp-plus")
 const tempMinus = document.querySelector(".temp-minus")
-let t = 21
-
-tempPlus.addEventListener("click", () => {
-    t += 5
- checkTemp()
+const tempSlider = document.querySelector(".temp-slider")
+const gradus = document.querySelector(".gradus")
+imgSrc.forEach((e, i) => {
+    e.style.left = temperatures[i] + "%";
 })
+let t = 17
+tempSlider.value = t
 
-tempMinus.addEventListener("click", () => {
-    t -= 5
+tempSlider.addEventListener("input", () => {
+    t = parseInt(tempSlider.value)
     checkTemp()
 })
 
+// tempMinus.addEventListener("click", () => {
+//     t = 5
+//     checkTemp()
+// })
+
 const checkTemp = () => {
     if (t >= 20) {
-        imgSrc.setAttribute("src", "gunes.jpeg")
+        temperatures = [0, 100, 200, -100];
     }
-
     else if (t >= 10 && t < 20) {
-        imgSrc.setAttribute("src", "kuley.jpeg")
+        temperatures = [-100, 0, 100, 200];
     }
     else if (t >= 0 && t < 10) {
-        imgSrc.setAttribute("src", "yagis.jpeg")
+        temperatures = [200, -100, 0, 100];
     }
     else if (t < 0) {
-        imgSrc.setAttribute("src", "gar.jpeg")
+        temperatures = [100, 200, -100, 0];
     }
+    imgSrc.forEach((e, i) => {
+        e.style.left = temperatures[i] + "%";
+    })
+    const faiz = ((t + 30) * 100) / 90
+    gradus.style.height = (faiz / 100) * 390 + "px";
+    // if (t >= 20) {
+    //     imgSrc.setAttribute("src", "gunes.jpeg")
+    // }
+
+    // else if (t >= 10 && t < 20) {
+    //     imgSrc.setAttribute("src", "kuley.jpeg")
+    // }
+    // else if (t >= 0 && t < 10) {
+    //     imgSrc.setAttribute("src", "yagis.jpeg")
+    // }
+    // else if (t < 0) {
+    //     imgSrc.setAttribute("src", "gar.jpeg")
+    // }
 }
 
 
